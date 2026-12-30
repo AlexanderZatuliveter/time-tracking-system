@@ -1,0 +1,13 @@
+[Unit]
+Description=Трекер времени
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+WorkingDirectory=%h/Projects/time_tracker
+ExecStart=/usr/bin/python3 -m tracker run
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
