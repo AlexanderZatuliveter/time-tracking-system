@@ -14,4 +14,4 @@
 
 Серверная часть будет запускаться через Docker Compose.
 
-Описание и архитектура: [CLAUDE.md](CLAUDE.md). Задачи и открытые вопросы: [TASKS.md](TASKS.md).
+Описание и архитектура: [CLAUDE.md](CLAUDE.md). Задачи: [.tasks](.tasks/).
