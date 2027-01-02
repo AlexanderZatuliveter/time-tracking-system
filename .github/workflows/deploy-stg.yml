@@ -1,0 +1,61 @@
+# Выкладка серверной части на stg: SQL-тесты, затем deploy/stg/deploy.sh на сервере.
+# Описание и подготовка: deploy/stg/README.md.
+#
+# Репозиторий публичный, а у runner есть доступ ко всему серверу. Поэтому:
+#   - не добавлять события pull_request и pull_request_target;
+#   - не выводить в лог адрес сервера, пароли и логи контейнеров: лог видят все.
+name: deploy-stg
+
+on:
+  push:
+    branches: [main]
+    # Список того, что на сервер не попадает. Новая часть системы выкладывается без правки этого списка.
+    paths-ignore:
+      - ".tasks/**"
+      - ".vscode/**"
+      - "clients/**"
+      - "db/diagram.pgerd"
+      - "**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Запуски идут по одному: новый ждёт текущий, а не прерывает его посреди миграции. Если ждут несколько,
+# GitHub оставляет последний. Ветка в имени группы нужна, чтобы ручной запуск тестов на другой ветке
+# не вытеснил из очереди выкладку main.
+concurrency:
+  group: deploy-stg-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: SQL-тесты
+        run: docker compose run --rm db-test
+        env:
+          # База временная и исчезает вместе с машиной GitHub
+          POSTGRES_PASSWORD: test
+
+  deploy-stg:
+    needs: test
+    # Вручную workflow можно запустить на любой ветке, но выкладывается только main
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, time-tracking-stg]
+    timeout-minutes: 20
+    environment: stg
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Выкладка
+        run: bash deploy/stg/deploy.sh
+        env:
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}

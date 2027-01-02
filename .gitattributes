@@ -1,0 +1,2 @@
+# Скрипты выполняются на сервере. С core.autocrlf=true они получили бы на Windows CRLF, и bash упал бы на '\r'.
+*.sh text eol=lf
