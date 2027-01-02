@@ -1,4 +1,4 @@
--- Почта уникальна без учёта регистра
+-- Почта уникальна внутри компании без учёта регистра
 select 'error' as expect, 'users_email_key' as message, '23505' as code;
 
-insert into users (email, name) values ('ANN@Example.com', 'Другая Анна');
+insert into users (company_id, email, name) values (201, 'ANN@Example.com', 'Другая Анна');
