@@ -28,7 +28,7 @@
 - На бесплатном тарифе период не длиннее 31 дня.
 - Без `timeZone` даты толкуются в часовом поясе владельца ключа.
 - `HIDE_AMOUNT` нужен, чтобы не получить 403, если у владельца ключа нет права видеть суммы.
-- Поля записи: идентификатор, `description`, `billable`, `timeInterval` (`start`, `end`, `duration`), `userId`, `userName`, `userEmail`, `projectId`, `projectName`, `projectColor`, `clientId`, `clientName`, `taskId`, `taskName`, `tags` (`id`, `name`).
+- Поля записи: идентификатор, `description`, `billable`, `timeInterval` (`start`, `end`, `duration`), `userId`, `userName`, `userEmail`, `projectId`, `projectName`, `projectColor`, `clientId`, `clientName` (заказчиков не переносим), `taskId`, `taskName`, `tags` (`id`, `name`).
 - В `totals` есть `entriesCount` и `totalTime`, по ним можно проверить, что загружено всё.
 - Времени изменения записи в ответе нет, поэтому правки находим перечитыванием.
 
@@ -39,7 +39,6 @@
 | Путь | Запросов | Что нужно |
 |---|---|---|
 | `users?status=ALL` | 1 | `id`, `email`, `name`, `settings.timeZone` |
-| `clients` | 1 | `id`, `name`, `archived` |
 | `projects` | 1 | `id`, `name`, `color`, `archived` |
 | `tags` | 1 | `id`, `name`, `archived` |
 | `projects/{projectId}/tasks` | по одному на проект | `id`, `name`, `status` |
@@ -63,7 +62,7 @@
 - [ ] Отчёт отдаёт периоды старше 31 дня. Справка противоречит себе: сначала разрешает любой период не длиннее 31 дня, затем для данных старше 31 дня предлагает платный тариф.
 - [ ] Имена полей в ответе. В описании `timeEntries` и `get_id`, в примере там же `timeentries` и `_id`.
 - [ ] Попадает ли в отчёт идущий таймер и что у него в `end`.
-- [ ] Приходят ли архивные проекты, заказчики и теги, если не указывать `archived`.
+- [ ] Приходят ли архивные проекты и теги, если не указывать `archived`.
 - [ ] Отдаёт ли `projects?hydrated=true` задачи проектов.
 - [ ] Ответ при превышении лимита: код, заголовки, текст. Проверять последним: до конца часа запросы перестанут работать у всех программ рабочего пространства.
 

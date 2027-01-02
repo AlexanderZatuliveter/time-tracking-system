@@ -1,0 +1,46 @@
+name: time-tracking
+
+x-dblive: &dblive
+  image: ghcr.io/zacoders/dblive:3
+  environment:
+    DBLIVE_CONNECTION: postgresql://time_tracking:${POSTGRES_PASSWORD}@postgres:5432/time_tracking
+  volumes:
+    - ./db/scripts:/scripts:ro
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:19
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: time_tracking
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте пароль в файле .env}
+      POSTGRES_DB: time_tracking
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    ports:
+      # Для отладки, доступно только с этого компьютера
+      - "127.0.0.1:${POSTGRES_PORT:-5434}:5432"
+    healthcheck:
+      # Через TCP: пока контейнер создаёт базу, сервер слушает только сокет
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "time_tracking", "-d", "time_tracking"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # Обновляет базу и завершается. Сервисы, которым нужна база, ждут его
+  # с условием service_completed_successfully.
+  db-deploy:
+    <<: *dblive
+    command: ["deploy", "--provider", "postgresql"]
+
+  # SQL-тесты во временных базах: docker compose run --rm db-test
+  db-test:
+    <<: *dblive
+    command: ["test", "--provider", "postgresql"]
+    profiles: ["test"]
+
+volumes:
+  postgres-data:

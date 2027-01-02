@@ -1,0 +1,6 @@
+{
+  // Защита от деплоя в базу другого проекта
+  "ProjectId": "time-tracking",
+  // Версия миграции только в виде yyyyMMddHHmmss
+  "EnforceTimestampVersion": true
+}

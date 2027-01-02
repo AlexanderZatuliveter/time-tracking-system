@@ -7,11 +7,11 @@
 | [clients/ubuntu](clients/ubuntu/) | Клиент для Ubuntu (KDE Plasma), работает локально |
 | [clients/windows](clients/windows/) | Клиент для Windows, не начат |
 | [clients/android](clients/android/) | Клиент для Android, не начат |
-| [db](db/) | База PostgreSQL, деплой через [DbLive](https://zacoders.github.io/DbLive/), не начата |
+| [db](db/) | База PostgreSQL, деплой через [DbLive](https://zacoders.github.io/DbLive/), таблицы готовы |
 | [api](api/) | API на FastAPI, не начат |
 | [web](web/) | Сайт на React, не начат |
 | [importers/clockify](importers/clockify/) | Временный загрузчик данных из Clockify, не начат |
 
-Серверная часть будет запускаться через Docker Compose.
+Серверная часть запускается через Docker Compose, пока в ней только база: скопируйте `.env.example` в `.env`, задайте `POSTGRES_PASSWORD` и выполните `docker compose up -d`.
 
 Описание и архитектура: [CLAUDE.md](CLAUDE.md). Задачи: [.tasks](.tasks/).
